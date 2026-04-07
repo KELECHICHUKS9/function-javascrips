@@ -1,0 +1,64 @@
+// =======================
+// LEVEL 1: BITWISE OPERATIONS
+// =======================
+function bitwiseAND(a, b) {
+  return a & b;
+}
+
+function bitwiseOR(a, b) {
+  return a | b;
+}
+
+function bitwiseXOR(a, b) {
+  return a ^ b;
+}
+
+
+// =======================
+// LEVEL 2: REDUNDANT FUNCTION
+// =======================
+function redundant(str) {
+  return function () {
+    return str;
+  };
+}
+
+// Alternative (short version)
+// const redundant = str => () => str;
+
+
+// =======================
+// LEVEL 3: NOTES DISTRIBUTION
+// =======================
+function getNotesDistribution(students) {
+  return students
+    .flatMap(student => student.notes)
+    .filter(note => note >= 1 && note <= 5)
+    .reduce((acc, note) => {
+      acc[note] = (acc[note] || 0) + 1;
+      return acc;
+    }, {});
+}
+
+
+// =======================
+// TESTING ALL FUNCTIONS
+// =======================
+
+// Level 1
+console.log(bitwiseAND(7, 12)); // 4
+console.log(bitwiseOR(7, 12));  // 15
+console.log(bitwiseXOR(7, 12)); // 11
+
+// Level 2
+const f1 = redundant("apple");
+console.log(f1()); // "apple"
+
+// Level 3
+console.log(
+  getNotesDistribution([
+    { name: "Steve", notes: [5, 5, 3, -1, 6] },
+    { name: "John", notes: [3, 2, 5, 0, -3] }
+  ])
+);
+// Output: { 5: 3, 3: 2, 2: 1 }
